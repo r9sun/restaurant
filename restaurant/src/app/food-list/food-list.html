@@ -1,0 +1,110 @@
+<div class="accordion" id="foodAccordion">
+    @for(type of typeList;track type){
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                attr.data-bs-target="#collapse{{type}}" aria-expanded="true" attr.aria-controls="collapse{{type}}">
+                {{type}}
+            </button>
+        </h2>
+
+
+        <div attr.id="collapse{{type}}" class="accordion-collapse collapse" data-bs-parent="#foodAccordion">
+            <div class="accordion-body">
+                @for(item of foodlist;track item){
+
+                @if(item.food_type==type){
+
+
+                <div class="card text-center">
+                    <div class="card-header">
+                        <ul class="nav nav-pills card-header-pills" id="pills-tab{{item.food_id}}" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" id="pills-food-tab{{item.food_id}}"
+                                    data-bs-toggle="pill" attr.data-bs-target="#pills-food{{item.food_id}}"
+                                    type="button" role="tab" aria-controls="pills-food"
+                                    aria-selected="true">Food</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="pills-nutrition-tab{{item.food_id}}" data-bs-toggle="pill"
+                                    attr.data-bs-target="#pills-nutrition{{item.food_id}}" type="button" role="tab"
+                                    attr.aria-controls="pills-nutrition{{item.food_id}}"
+                                    aria-selected="false">nutrition</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="pills-reviews-tab{{item.food_id}}" data-bs-toggle="pill"
+                                    attr.data-bs-target="#pills-Reviews{{item.food_id}}" type="button" role="tab"
+                                    attr.aria-controls="pills-Reviews{{item.food_id}}"
+                                    aria-selected="false">Reviews</button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="pills-tabContent{{item.food_id}}">
+                        <div class="tab-pane fade show active" id="pills-food{{item.food_id}}" role="tabpanel"
+                            attr.aria-labelledby="pills-food-tab{{item.food_id}}">
+
+                            <div class="card mb-3">
+                                <div class="row g-0">
+                                    <div class="col-md-4">
+                                        <img attr.src="{{item.img_url}}"  alt="...">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h5 class="card-title">{{item.food_name}}</h5>
+                                            <p class="card-text">{{item.food_description}}</p>
+                                            <h3>${{item.food_price}}</h3>
+                                            <button class="btn btn-primary" (click)="addToCart(item)">Add to Cart</button>
+                                            <a routerLink="/review-form/{{item.food_id}}">
+                                            <p class="card-text"><small class="text-muted">Leave a review</small></p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="tab-pane fade" id="pills-nutrition{{item.food_id}}" role="tabpanel"
+                            attr.aria-labelledby="pills-nutrition-tab{{item.food_id}}">Nutrition Table Placeholder</div>
+                        <div class="tab-pane fade" id="pills-Reviews{{item.food_id}}" role="tabpanel"
+                            attr.aria-labelledby="pills-Reviews-tab{{item.food_id}}">
+
+                            <div class="card mb-3">
+                                <div class="row g-0">
+                                    <div class="col-md-1 align-self-center">
+                                        <div><h1>{{item.review_score}}</h1></div>
+                                        <div class="d-flex justify-content-center "><app-star-rating [rating]="item.review_score" [readonly]="true"></app-star-rating>({{item.number_of_reviews}})</div>
+                                    </div>
+                                    <div class="col-md-11">
+                                        <p-carousel [value]="item.review_list" [numVisible]="5" [numScroll]="1"
+                                            [circular]="true">
+                                            <ng-template let-review pTemplate="item">
+                                                <div class="card mb-3">
+
+
+                                                    <div class="card-body ">
+                                                        <h5 class="card-title">{{review.user_name}}</h5>
+                                                        <div class="d-flex justify-content-center "><app-star-rating [rating]="review.reviewScore" [readonly]="true"></app-star-rating></div>
+                                                        <p class="card-text">{{review.reviewText}}</p>
+                                                    </div>
+                                                </div>
+
+
+                                            </ng-template>
+
+                                        </p-carousel>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                }
+                }
+            </div>
+        </div>
+    </div>
+    }
+
+
+</div>

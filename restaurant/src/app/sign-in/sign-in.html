@@ -1,0 +1,42 @@
+<div class="container mt-3">
+    <form action="" [formGroup]="signInForm" (ngSubmit)="submitSignIn()">
+        <div>
+            <label class="form-label" for="username">Username: </label>
+            <input type="text" class="form-control" name="username" formControlName="username">
+
+            @if(signInForm.get('username')?.touched && signInForm.get('username')?.errors?.['required']) {
+            <div class="text-danger">Username is required</div>
+            }
+
+            @if(signInForm.get('username')?.touched && signInForm.get('username')?.errors?.['minlength']) {
+            <div class="text-danger">Minimum length is 5</div>
+            }
+            @if(signInForm.get('username')?.touched && signInForm.get('username')?.errors?.['invalidName']) {
+            <div class="text-danger">Please use another name</div>
+            }
+
+
+            
+        </div>
+        <div class="mb-3 mt-3">
+            <label class="form-label" for="password">Password: </label>
+            <input type="password" class="form-control" name="password" formControlName="password">
+
+
+            @if(signInForm.get('password')?.touched && signInForm.get('password')?.errors?.['required']) {
+            <div class="text-danger">Password is required</div>
+            }
+
+            @if(signInForm.get('password')?.touched && signInForm.get('password')?.errors?.['minlength']) {
+            <div class="text-danger">Minimum length is 6</div>
+            }
+
+            @if(signInForm.get('password')?.touched && signInForm.get('password')?.errors?.['maxlength']) {
+            <div class="text-danger">Maximum length is 12</div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="!signInForm.valid">Login</button>
+
+    </form>
+</div>

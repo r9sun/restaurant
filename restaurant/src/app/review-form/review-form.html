@@ -1,0 +1,25 @@
+<div class="container mt-3">
+
+        <div class="row g-0">
+
+            <div class="col-md-2">
+            </div>
+            <div class="col-md-8">
+                <form action="" [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+
+                    <div class="mb-3 mt-3">
+                        <label class="form-label">Please Rate: </label>
+                        <app-star-rating [rating]="0" [readonly]="false"
+                            (ratingChange)="setRating($event)"></app-star-rating> 
+                        <label class="form-label" for="review_text">Please Leave Your Comment: </label>
+                        <textarea class="form-control" name="review_text" formControlName="review_text"></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+
+                </form>
+            </div>
+            </div>
+</div>
